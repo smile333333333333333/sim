@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>H.E.E. Door Security</title>
+
+<style>
+body{
+background:#0b0b0b;
+color:#00ff66;
+font-family:Consolas,monospace;
+text-align:center;
+padding-top:50px;
+}
+
+#panel{
+width:700px;
+margin:auto;
+border:2px solid #00aa44;
+padding:30px;
+background:#111;
+}
+
+#person{
+font-size:34px;
+margin:30px;
+}
+
+button{
+width:180px;
+padding:15px;
+margin:10px;
+font-size:20px;
+background:#003300;
+color:#00ff66;
+border:1px solid #00aa44;
+cursor:pointer;
+}
+
+button:hover{
+background:#005500;
+}
+
+#score{
+margin-top:30px;
+font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="panel">
+
+<h1>H.E.E. SECURITY STATION</h1>
+
+<p>Open the door only for authorized personnel.</p>
+
+<div id="person"></div>
+
+<button onclick="choose(true)">OPEN</button>
+<button onclick="choose(false)">LOCK</button>
+
+<div id="score"></div>
+
+</div>
+
+<script>
+
+const people=[
+
+["Researcher - Level 2",true],
+["Maintenance Worker",true],
+["Medical Staff",true],
+["Security Officer",true],
+["Visitor (Escorted)",true],
+["Janitor",true],
+
+["Unknown Individual",false],
+["No ID Badge",false],
+["Face Not Recognized",false],
+["Employee Record Missing",false],
+["Door Already Open",false],
+["No One Is Standing There",false]
+
+];
+
+let points=0;
+let round=0;
+let current;
+
+nextPerson();
+
+function nextPerson(){
+
+if(round==15){
+
+document.getElementById("person").innerHTML="SHIFT COMPLETE";
+
+document.getElementById("score").innerHTML=
+"Final Score: "+points+"/15";
+
+return;
+
+}
+
+current=people[Math.floor(Math.random()*people.length)];
+
+document.getElementById("person").innerHTML=current[0];
+
+}
+
+function choose(open){
+
+if(open==current[1]){
+
+points++;
+
+}
+
+round++;
+
+document.getElementById("score").innerHTML=
+"Score: "+points+"/"+round;
+
+nextPerson();
+
+}
+
+</script>
+
+</body>
+</html>
